@@ -276,7 +276,7 @@ function homePage(homes) {
 <section class="hero">
   <div class="wrap">
     <p class="kicker">${esc(towns.slice(0, 4).join(' · '))}</p>
-    <h1>Cabins and homes near Yellowstone, booked direct with the local team.</h1>
+    <h1>Cabins and homes near Yellowstone. Book direct.</h1>
     <p class="lede">For couples, families and big groups. Live prices and calendars, and the people who clean and care for each home answer your messages.</p>
     <p class="proof">${esc(SITE.review_line)}</p>
     ${searchForm()}
@@ -459,7 +459,7 @@ function homeDetail(h, homes = []) {
 <script type="application/json" data-photos>${JSON.stringify(imgs.map((i) => ({ url: i.url, thumb: i.thumbnail_url || i.url, srcset: i.srcset || '', caption: i.caption || '' }))).replace(/</g, '\\u003c')}</script>`;
   return layout({
     title: `${o.title} | ${town(h)}, ${stateCode(h)} ${kind(h)} Rental Near Yellowstone`,
-    description: `${c.bedrooms ? `${c.bedrooms}-bedroom ` : ''}${kind(h).toLowerCase()} in ${place(h)}, sleeps ${c.max}${perk(h) ? `, ${perk(h).toLowerCase()}` : ''}${r ? `, rated ${r.value.toFixed(2)}★` : ''}. Near Yellowstone. See live prices and book direct with the local team.`,
+    description: `${c.bedrooms ? `${c.bedrooms}-bedroom ` : ''}${kind(h).toLowerCase()} in ${place(h)}, sleeps ${c.max}${perk(h) ? `, ${perk(h).toLowerCase()}` : ''}${r ? `, rated ${r.value.toFixed(2)}★` : ''}. Near Yellowstone. See live prices and book direct.`,
     canonical: `/homes/${o.slug}/`,
     image: imgs[0]?.url,
     body,
