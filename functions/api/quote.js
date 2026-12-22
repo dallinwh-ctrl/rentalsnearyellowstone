@@ -16,7 +16,7 @@ export async function onRequestPost({ request, env }) {
     if (n) guests[k] = n;
   }
   const body = { checkin_date: checkin, checkout_date: checkout, guests };
-  if (typeof input.promo === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(input.promo)) body.promo_code = input.promo;
+  if (typeof input.promo === 'string' && /^[A-Za-z0-9_-]{3,64}$/.test(input.promo)) body.promo_code = input.promo;
 
   try {
     const res = await hospitable(env, `/properties/${id}/quote`, { method: 'POST', body: JSON.stringify(body) });
@@ -38,6 +38,9 @@ export async function onRequestPost({ request, env }) {
       total: f.totals?.total?.formatted || null,
     }, 200, { 'cache-control': 'no-store' });
   } catch (e) {
+    if (body.promo_code && e instanceof ApiError && e.status >= 400 && e.status < 500) {
+      return fail("That discount code didn't work for these dates. Check the code, or clear it to see the regular price.", 422);
+    }
     return fail(e instanceof ApiError ? e.message : 'Could not get a price. Please try again.', e.status || 502);
   }
 }

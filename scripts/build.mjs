@@ -441,6 +441,7 @@ function homeDetail(h, homes = []) {
       <label>Adults<input type="number" name="adults" min="1" max="${c.max || 1}" value="2" inputmode="numeric"></label>
       <label>Children<input type="number" name="children" min="0" max="${c.max || 1}" value="0" inputmode="numeric"></label>
       ${rules.pets_allowed ? '<label>Pets<input type="number" name="pets" min="0" max="5" value="0" inputmode="numeric"></label>' : ''}
+      <details class="promo" data-promo-box><summary>Have a discount code?</summary><label>Discount code<input type="text" name="promo" maxlength="64" autocomplete="off" autocapitalize="characters" spellcheck="false"></label></details>
     </div>
     <button type="button" class="btn" data-quote>Check price</button>
     <div class="quote" data-quote-out role="status" aria-live="polite"></div>

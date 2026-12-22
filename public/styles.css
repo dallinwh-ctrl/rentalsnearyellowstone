@@ -258,3 +258,7 @@ a[href^="tel:"] { white-space: nowrap; }
 @media (min-width: 860px) { .footer-row { display: grid; grid-template-columns: 1.6fr 1.2fr 1fr; } }
 #towns h2, .section > h2 { margin-bottom: 16px; }
 .rules-sub { margin: 18px 0 6px; font-size: 17px; }
+.book .promo { grid-column: 1 / -1; font-size: 14px; }
+.book .promo summary { cursor: pointer; font-weight: 600; color: var(--pine); min-height: 32px; padding: 4px 0; }
+.book .promo label { margin-top: 6px; }
+.book .promo input { text-transform: uppercase; }

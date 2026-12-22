@@ -343,6 +343,11 @@
       const adults = Math.max(1, parseInt(input('adults').value, 10) || 1);
       const children = Math.max(0, parseInt(input('children').value, 10) || 0);
       const pets = input('pets') ? Math.max(0, parseInt(input('pets').value, 10) || 0) : 0;
+      const promo = input('promo') ? input('promo').value.trim() : '';
+      if (promo && !/^[A-Za-z0-9_-]{3,64}$/.test(promo)) {
+        out.innerHTML = '<p class="err">Discount codes are 3 to 64 letters or numbers.</p>';
+        return;
+      }
       if (adults + children > max) {
         out.innerHTML = `<p class="err">Online booking for this home is for up to ${max} guests. For a bigger group, call or text us, or try another home.</p>`;
         return;
@@ -353,7 +358,7 @@
         const res = await fetch('/api/quote', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ id, checkin: start, checkout: end, adults, children, pets }),
+          body: JSON.stringify({ id, checkin: start, checkout: end, adults, children, pets, ...(promo ? { promo } : {}) }),
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Could not get a price');
@@ -371,6 +376,13 @@
       }
     }
 
+    // A shared link like ?code=FRIENDS fills in the discount code.
+    const linkCode = (params.get('code') || '').trim();
+    if (linkCode && input('promo')) {
+      input('promo').value = linkCode.slice(0, 64);
+      const box = document.querySelector('[data-promo-box]');
+      if (box) box.open = true;
+    }
     if (start && end) getQuote();
 
     // hide the phone "Check dates" bar while the booking box is on screen
