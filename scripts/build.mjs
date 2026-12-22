@@ -444,7 +444,6 @@ function homeDetail(h, homes = []) {
     </div>
     <button type="button" class="btn" data-quote>Check price</button>
     <div class="quote" data-quote-out role="status" aria-live="polite"></div>
-    ${h.directMax && c.max > h.directMax ? `<p class="book-note"><strong>Groups of ${h.directMax + 1}${c.max > h.directMax + 1 ? `–${c.max}` : ''}:</strong> call or text us at <a href="tel:${esc(SITE.phone_e164)}">${esc(SITE.phone)}</a> to book.</p>` : ''}
     <p class="book-note">Questions first? Call or text <a href="tel:${esc(SITE.phone_e164)}">${esc(SITE.phone)}</a>.</p>
   </aside>
 </div>
