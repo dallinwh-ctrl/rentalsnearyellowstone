@@ -142,7 +142,10 @@
   "9a8e7476-f4c3-404e-8654-2beadd5c6156": {
     "title": "Forest View",
     "slug": "forest-view",
-    "hidden": false
+    "hidden": false,
+    "add_amenities": [
+      "jacuzzi"
+    ]
   },
   "c2145188-45d3-4dbc-b1db-ad3371ad4f91": {
     "title": "Teton Suites, Queen Suite",

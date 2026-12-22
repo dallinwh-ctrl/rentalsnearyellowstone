@@ -541,6 +541,11 @@ const all = await loadHomes();
 const AIRBNB = JSON.parse(await readFile(path.join(ROOT, 'data/airbnb-photos.json'), 'utf8').catch(() => '{}'));
 const sized = (u, w) => `${u}?im_w=${w}`;
 // Guest counts from Airbnb where it gives an exact number (Airbnb shows "16+" above 16; those keep Hospitable's number).
+// Extra amenities from data/overrides.json ("add_amenities"), for things Hospitable doesn't list yet.
+for (const h of all) {
+  const extra = OVERRIDES[h.id]?.add_amenities;
+  if (Array.isArray(extra)) h.amenities = [...new Set([...(h.amenities || []), ...extra])];
+}
 for (const h of all) {
   const m = RULES[h.id]?.max_guests;
   // directMax: Hospitable's own limit, which is what a direct booking accepts.
